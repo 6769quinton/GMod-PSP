@@ -39,9 +39,9 @@ target_link_libraries(GModPSP pspgu pspctrl pspdisplay pspge pspkernel pspdebug 
 
 # Create EBOOT.PBP
 set(PSP_EBOOT_TITLE "GMod-PSP")
-set(PSP_EBOOT_ICON "assets/icon0.png")
-set(PSP_EBOOT_PIC1 "assets/pic1.png")
-set(PSP_EBOOT_SND0 "assets/snd0.at3")
+set(PSP_EBOOT_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon0.png")
+set(PSP_EBOOT_PIC1 "${CMAKE_CURRENT_SOURCE_DIR}/assets/pic1.png")
+set(PSP_EBOOT_SND0 "${CMAKE_CURRENT_SOURCE_DIR}/assets/snd0.at3")
 
 # Custom target to create EBOOT.PBP using psp-fixup-imports and psp-strip
 add_custom_command(TARGET GModPSP POST_BUILD
@@ -49,11 +49,11 @@ add_custom_command(TARGET GModPSP POST_BUILD
     COMMAND ${PSPDEV}/bin/psp-strip GModPSP -o GModPSP_stripped
     COMMAND ${PSPDEV}/bin/mksfoex "${PSP_EBOOT_TITLE}" PARAM.SFO
     COMMAND ${PSPDEV}/bin/pack-pbp EBOOT.PBP PARAM.SFO
-        ${PSP_EBOOT_ICON}
+        "${PSP_EBOOT_ICON}"
         NULL
-        ${PSP_EBOOT_PIC1}
+        "${PSP_EBOOT_PIC1}"
         NULL
-        ${PSP_EBOOT_SND0}
+        "${PSP_EBOOT_SND0}"
         NULL
         GModPSP_stripped
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
