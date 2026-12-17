@@ -20,13 +20,26 @@ jobs:
       - name: Setup pspdev
         uses: pspdev/pspdev-action@v1
 
+      - name: Verify PSPDEV
+        run: |
+          echo "PSPDEV=$PSPDEV"
+          ls -la $PSPDEV
+          which psp-gcc
+          psp-gcc --version
+
       - name: Configure CMake
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$PSPDEV/psp/share/pspdev.cmake
+          cat build/CMakeCache.txt | grep -E "CMAKE_C_COMPILER|CMAKE_TOOLCHAIN"
 
       - name: Build
         run: |
-          cmake --build build --config Release -j$(nproc)
+          cmake --build build --config Release -j$(nproc) --verbose
+
+      - name: List build output
+        run: |
+          ls -la build/
+          find build -name "*.PBP" -o -name "*.pbp" -o -name "*.elf" 2>/dev/null
 
       - name: Upload EBOOT.PBP artifact
         uses: actions/upload-artifact@v4
