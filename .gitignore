@@ -1,0 +1,12 @@
+build*/
+build*/
+*.o
+*.elf
+EBOOT.PBP
+PARAM.SFO
+*.vpk
+*.sfo
+*.sprx
+*.prx
+.DS_Store
+*.log
