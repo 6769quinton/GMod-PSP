@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\claudepro2\GMod-PSP\build4\CMakeFiles\89f438d551a26db376cca368cbf48f65\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{FA2E8626-B343-391C-BAC4-B14407AD807A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

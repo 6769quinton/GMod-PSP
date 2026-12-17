@@ -1,0 +1,3 @@
+C:/claudepro2/GMod-PSP/build4/CMakeFiles/GModPSP.dir
+C:/claudepro2/GMod-PSP/build4/CMakeFiles/ALL_BUILD.dir
+C:/claudepro2/GMod-PSP/build4/CMakeFiles/ZERO_CHECK.dir
