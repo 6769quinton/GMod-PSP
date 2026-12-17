@@ -11,12 +11,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/pspdev/pspdev-docker:latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Download and setup pspdev
+        run: |
+          wget -q https://github.com/pspdev/pspdev/releases/download/v20261203/pspdev-ubuntu-latest-x86_64.tar.gz
+          tar -xzf pspdev-ubuntu-latest-x86_64.tar.gz
+          echo "PSPDEV=$PWD/pspdev" >> $GITHUB_ENV
+          echo "$PWD/pspdev/bin" >> $GITHUB_PATH
 
       - name: Verify PSPDEV
         run: |
