@@ -11,14 +11,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container: ghcr.io/pspdev/pspdev-docker:latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Setup pspdev
-        uses: pspdev/pspdev-action@v1
 
       - name: Verify PSPDEV
         run: |
